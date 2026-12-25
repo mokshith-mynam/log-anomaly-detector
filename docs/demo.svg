@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="430" viewBox="0 0 860 430" role="img" aria-label="Terminal demo of log-anomaly-detector running on Parrot OS">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .frame { fill: #161b22; stroke: #30363d; stroke-width: 1.5; }
+      .bar { fill: #1f242c; }
+      .title { fill: #8b949e; font: 13px "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", monospace; }
+      .mono { font: 14px "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", monospace; white-space: pre; }
+      .prompt { fill: #3fb950; font-weight: 600; }
+      .cmd { fill: #e6edf3; font-weight: 600; }
+      .dim { fill: #8b949e; }
+      .header { fill: #58a6ff; font-weight: 600; }
+      .text { fill: #c9d1d9; }
+      .ok { fill: #3fb950; }
+      .alert { fill: #ff7b72; font-weight: 600; }
+      .warn { fill: #d29922; font-weight: 600; }
+    </style>
+  </defs>
+
+  <!-- Outer subtle container -->
+  <rect class="bg" width="860" height="430" rx="12" />
+  <rect class="frame" x="12" y="12" width="836" height="406" rx="10" />
+
+  <!-- Title bar -->
+  <path class="bar" d="M22 12 H838 A10 10 0 0 1 848 22 V48 H12 V22 A10 10 0 0 1 22 12 Z" />
+  <line x1="12" y1="48" x2="848" y2="48" stroke="#30363d" stroke-width="1" />
+  <circle cx="34" cy="30" r="6" fill="#ff5f56" />
+  <circle cx="54" cy="30" r="6" fill="#ffbd2e" />
+  <circle cx="74" cy="30" r="6" fill="#27c93f" />
+  <text class="title" x="430" y="34" text-anchor="middle">parrot — ~/log-anomaly-detector</text>
+
+  <!-- Terminal content (real output from python3 main.py) -->
+  <text class="mono" x="30" y="82">
+    <tspan class="prompt">parrot</tspan><tspan class="dim">:</tspan><tspan class="header">~/log-anomaly-detector</tspan><tspan class="dim">$ </tspan><tspan class="cmd">python3 main.py</tspan>
+  </text>
+
+  <text class="mono header" x="30" y="114">=== Log Anomaly Detector ===</text>
+  <text class="mono" x="30" y="138"><tspan class="dim">Log file : </tspan><tspan class="text">sample.log</tspan></text>
+  <text class="mono" x="30" y="162"><tspan class="dim">Mode     : </tspan><tspan class="ok">DRY-RUN (safe simulation)</tspan></text>
+
+  <text class="mono text" x="30" y="198"><tspan class="header">[1/3]</tspan> Parsed 14 log entries.</text>
+
+  <text class="mono text" x="30" y="234"><tspan class="header">[2/3]</tspan> Rule-Based Detection (threshold &gt;= 3 failed logins):</text>
+  <text class="mono" x="30" y="258">  <tspan class="alert">[ALERT]</tspan> <tspan class="text">45.33.32.156 -&gt; 5 failed SSH login attempts (threshold: 3)</tspan></text>
+  <text class="mono" x="30" y="282">  <tspan class="alert">[ALERT]</tspan> <tspan class="text">185.220.101.4 -&gt; 4 failed SSH login attempts (threshold: 3)</tspan></text>
+
+  <text class="mono text" x="30" y="318"><tspan class="header">[3/3]</tspan> Firewall Response (2 unique flagged IP(s)):</text>
+  <text class="mono" x="30" y="342"><tspan class="warn">[DRY-RUN]</tspan> <tspan class="text">Would execute: sudo ufw deny from 45.33.32.156 to any</tspan></text>
+  <text class="mono" x="30" y="366"><tspan class="warn">[DRY-RUN]</tspan> <tspan class="text">Would execute: sudo ufw deny from 185.220.101.4 to any</tspan></text>
+
+  <!-- Subtle footer -->
+  <text class="mono dim" x="30" y="400" style="font-size: 11px;">Parrot Security 7.5 (echo) · Python 3.13.5 · Runtime: 83.2 ms</text>
+</svg>

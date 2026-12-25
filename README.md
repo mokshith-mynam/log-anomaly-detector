@@ -122,7 +122,7 @@ Mode     : DRY-RUN (safe simulation)
 
 ## Demo
 
-![Terminal demo on Parrot OS](docs/demo.png)
+![Terminal demo on Parrot OS](docs/demo.svg)
 
 ---
 
