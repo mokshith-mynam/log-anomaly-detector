@@ -91,7 +91,7 @@ From a test run on `sample.log` (14 entries: 5 normal/sudo lines, 9 failed SSH l
 | False Positives (local IPs flagged) | `0 / 2` (`192.168.1.15`, `192.168.1.20`) |
 | Precision (rule-based, `>= 3`) | `100%` (`2 / 2`) |
 | Recall (rule-based, `>= 3`) | `100%` (`2 / 2`) |
-| End-to-end CLI runtime | `~83 ms` (`python3 main.py`, measured via `time.perf_counter()`) |
+| End-to-end CLI runtime | `83.2 ms` (`python3 main.py`, measured via `time.perf_counter()`) |
 
 ### Dataset & Environment
 - **OS:** Parrot Security 7.5 (echo)
@@ -104,7 +104,7 @@ From a test run on `sample.log` (14 entries: 5 normal/sudo lines, 9 failed SSH l
 
 ```text
 === Log Anomaly Detector ===
-Log file : /home/mokshith/Dev/log-anomaly-detector/sample.log
+Log file : sample.log
 Mode     : DRY-RUN (safe simulation)
 
 [1/3] Parsed 14 log entries.
@@ -120,32 +120,9 @@ Mode     : DRY-RUN (safe simulation)
 
 ---
 
-## Demo Screenshot / GIF
+## Demo
 
-<!-- Once you capture your screenshot or GIF, save it in docs/demo.png (or docs/demo.gif) and uncomment one of the lines below: -->
-<!-- ![Terminal demo on Parrot OS](docs/demo.png) -->
-<!-- ![Terminal demo GIF on Parrot OS](docs/demo.gif) -->
-
-### How to Capture a Terminal Demo on Parrot OS
-
-**Option A: Screenshot (`flameshot` or `scrot`)**
-1. Clear your terminal and run `python3 main.py --ml`.
-2. Take a screenshot and save it to `docs/demo.png`.
-3. Uncomment `![Terminal demo on Parrot OS](docs/demo.png)` above.
-
-**Option B: Animated GIF (`asciinema` + `agg`)**
-1. Record your terminal session:
-   ```bash
-   mkdir -p docs
-   asciinema rec docs/demo.cast
-   # Inside the recording, run: python3 main.py --ml
-   # Then press Ctrl+D to stop
-   ```
-2. Convert `docs/demo.cast` to a GIF using [agg](https://github.com/asciinema/agg):
-   ```bash
-   agg docs/demo.cast docs/demo.gif
-   ```
-3. Uncomment `![Terminal demo GIF on Parrot OS](docs/demo.gif)` above.
+![Terminal demo on Parrot OS](docs/demo.png)
 
 ---
 
