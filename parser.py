@@ -1,3 +1,4 @@
+import ipaddress
 import re
 from pathlib import Path
 
@@ -10,8 +11,16 @@ LOG_PATTERN = re.compile(
     r"(?P<message>.+)$"
 )
 
-# Regex to extract the source IPv4 address when present
-IP_PATTERN = re.compile(r"\bfrom\s+(\d{1,3}(?:\.\d{1,3}){3})\b")
+# Regex to extract a candidate source IPv4 or IPv6 address when present
+IP_PATTERN = re.compile(r"\bfrom\s+([0-9a-fA-F:.]+)(?=\s|$)")
+
+
+def normalize_ip(raw_ip: str) -> str | None:
+    """Validate and return the canonical string form of an IPv4 or IPv6 address."""
+    try:
+        return str(ipaddress.ip_address(raw_ip))
+    except ValueError:
+        return None
 
 
 def classify_event(message: str) -> str:
@@ -44,7 +53,7 @@ def parse_line(line: str) -> dict | None:
         "timestamp": match.group("timestamp"),
         "service": match.group("service").strip(),
         "event": classify_event(message),
-        "ip": ip_match.group(1) if ip_match else None,
+        "ip": normalize_ip(ip_match.group(1)) if ip_match else None,
         "message": message,
     }
 

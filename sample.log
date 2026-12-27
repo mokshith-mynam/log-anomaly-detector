@@ -12,3 +12,7 @@ Dec 25 10:20:11 parrot sshd[1542]: Failed password for invalid user test from 18
 Dec 25 10:20:13 parrot sshd[1542]: Failed password for invalid user ubuntu from 185.220.101.4 port 33211 ssh2
 Dec 25 10:20:15 parrot sshd[1542]: Failed password for invalid user deploy from 185.220.101.4 port 33212 ssh2
 Dec 25 10:20:17 parrot sshd[1542]: Failed password for root from 185.220.101.4 port 33213 ssh2
+Dec 25 10:22:05 parrot sshd[1601]: Accepted publickey for mokshith from 2001:db8::10 port 56100 ssh2: RSA SHA256:xyz789uvw012
+Dec 25 10:24:11 parrot sshd[1620]: Failed password for invalid user admin from 2001:0db8:0000:0000:0000:0000:0000:0001 port 41001 ssh2
+Dec 25 10:24:13 parrot sshd[1620]: Failed password for invalid user root from 2001:0db8::1 port 41002 ssh2
+Dec 25 10:24:15 parrot sshd[1620]: Failed password for root from 2001:db8::1 port 41003 ssh2
