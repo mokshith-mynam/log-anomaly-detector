@@ -77,6 +77,8 @@ sudo .venv/bin/python main.py --log /path/to/auth.log --apply
 
 > **Safety Note:** `blocker.py` defaults to `dry_run=True`, validates and normalizes every IPv4/IPv6 address using Python's `ipaddress` module, passes arguments as a list (`shell=False`) to prevent command injection, and protects all loopback addresses (`127.0.0.0/8` and `::1`) via `is_loopback`.
 
+> **Supported Log Format & Real-World Usage:** You can pass any `auth.log` file with `python3 main.py --log /path/to/auth.log` (reading `/var/log/auth.log` on Linux typically requires `sudo`). The current parser targets **classic syslog timestamps** (e.g., `Dec 25 10:15:33 parrot sshd[1495]: ...`). Lines using ISO 8601 timestamps (common in newer `rsyslog`/`systemd` configs, e.g., `2027-01-01T12:20:01+05:30`) are skipped safely without crashing.
+
 ---
 
 ## Sample Detection Results (`sample.log`)
